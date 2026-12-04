@@ -1,6 +1,8 @@
 # Experimentation-of-dynamic-decision-graph
 Question of focus: Can a neural network learn an input-dependent computational graph by dynamically composing small reusable modules, while simultaneously learning when to stop computing? What if a neural network wasn't a fixed graph, but a collection of small functions from which it constructs a different computational graph for each input?
 
+Current step: hyperparam tuning
+
 Steps:
 
 Implement with repeated dynamic routing and softmax first to check feasibility of idea
