@@ -1,0 +1,18 @@
+Statistics:
+- Seed 42
+- Random, np.random, torch, torch.cuda, torch.backends.cudnn were all set to seed
+- Used stanfordnlp/imdb as dataset, trained 5 epochs, batch size 32, 
+- learning rate 0.001, Adam optimizer, cross-entropy loss, train_size 0.45, val 0.05, test 0.5, 
+- batch_size 32, max routing entropy ln(60)~4.0943
+- First training:
+Epoch 1/5: Train Loss: 0.5749, Train acc: 0.6892, Val Loss: 0.4881, Val acc: 0.7660, routing entropy: 4.0943
+Epoch 2/5: Train Loss: 0.4429, Train acc: 0.7944, Val Loss: 0.4305, Val acc: 0.8024, routing entropy: 4.0934
+Epoch 3/5: Train Loss: 0.3696, Train acc: 0.8382, Val Loss: 0.3915, Val acc: 0.8252, routing entropy: 4.0925
+Epoch 4/5: Train Loss: 0.3160, Train acc: 0.8676, Val Loss: 0.3944, Val acc: 0.8392, routing entropy: 4.0756
+Epoch 5/5: Train Loss: 0.2694, Train acc: 0.8894, Val Loss: 0.3816, Val acc: 0.8404, routing entropy: 4.0521
+
+- Relu and gated saw most by a significant margin, with relu being the most used. 
+- Selection selected only one of the the type, ignored the rest from same family (likely due to embedding)
+- Additionally, probability identical for all of the same family, likely once again due to embedding
+- Sequential selection saw first having more selection on relu (0.9904), then later gated (0.5356), 
+- and finally very deep (0.3652) (max 3 steps/selections per full pass)
